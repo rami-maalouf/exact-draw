@@ -1,5 +1,10 @@
 {
-  "$schema": "../expo-exact/scripts/app.schema.json",
+  "version": "0.1.0",
+  "launch": ["observe"],
+  "moduleConfig": {
+    "observe": { "projectId": "09b35d2a-9c4d-4ce2-83b6-a65d4d83236f" }
+  },
+  "$schema": ".exact/checkout/scripts/app.schema.json",
   "name": "Exact Draw",
   "short_name": "Exact Draw",
   "id": "com.example.exact-draw-ba51d7",

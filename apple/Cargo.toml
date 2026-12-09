@@ -10,9 +10,12 @@ build = "build.rs"
 crate-type = ["rlib"]
 
 [dependencies]
-exact-logic = { path = "../../expo-exact/logic" }
-exact-apple = { path = "../../expo-exact/host/apple" }
-exact-js = { path = "../../expo-exact/js" }
+exact-logic = { path = "../.exact/checkout/logic" }
+exact-apple = { path = "../.exact/checkout/host/apple" }
+exact-js = { path = "../.exact/checkout/js" }
 
 [build-dependencies]
-exact-js-bake = { path = "../../expo-exact/js/bake" }
+exact-js-bake = { path = "../.exact/checkout/js/bake" }
+
+[dependencies.ibex2-sqlite]
+path = "../.exact/checkout/vendor/ibex/crates/ibex2-sqlite"

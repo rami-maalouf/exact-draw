@@ -60,6 +60,7 @@ component ExactDraw
   action browse(kind: string)
     send changed = chooseLocation(kind)
   action openRecent(value: string)
+    observe("drawing.recent_open_requested")
     send changed = openLocation(value)
   action activate(value: string, directory: bool)
     if directory

@@ -228,3 +228,9 @@ Status: Contract compilation, TypeScript/service checks, and the real-filesystem
 Used the upstream `exact new <app> --update` command to regenerate the launcher, schema path, Cargo dependencies and agent instructions against the sibling `../expo-exact` checkout; `exact lock` refreshed the lockfile. The development launcher and benchmark setup must resolve the same checkout too. Historical baselines above remain historical.
 
 Browser qualification required `CHROME` pointing to the installed Brave executable because the default Playwright headless-shell cache entry was missing. The compiler also reports the existing fixed sidebar width as an accessibility warning; no new layout behavior was authored in this migration. Installed app replacement and native guest visual inspection were not performed.
+
+## 020: checking Expo Observe delivery (2026-12-09)
+
+At `ad77a30c4`, the Observe launch module and the app's EAS project ID enabled Draw's exporter. Opening a recent drawing records `drawing.recent_open_requested`. That action sends only the event name, so a drawing's path, title and contents stay out of the event.
+
+The desktop shell's web test passed against the local file service. A separate development check using the Exact exporter appeared in Draw's EAS event records. A Chromium check of the same recipe from localhost exposed a separate delivery requirement: the hosted metrics endpoint omitted `Access-Control-Allow-Origin` on preflight, and the browser kept the batch queued. The recipe would be easier to verify if it called out browser preflight and distinguished queueing an event from seeing it in EAS.
